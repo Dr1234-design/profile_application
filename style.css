@@ -1,0 +1,64 @@
+:root {
+--primary-color: #fffb00;
+--secondary-color: #1d4ed8;
+--text-color: #0b1433;
+--border-color: #06eaff;
+ --bg: hsl(203, 100%, 74%);
+ --text: #000000;
+}
+
+button {
+background-color: var(--primary-color);
+color: var(--text-color);
+}
+div,h1 {
+                width: 300px;
+                text-align: center;
+                background-color:var(--secondary-color);
+                border: 2px solid var(--border-color);
+                padding: 20px;
+                border-radius: 10px;
+                margin: 0 auto;
+            }
+          body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    } 
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #5e23ff;
+      border-bottom: 2px dashed var(--border);
+    }
+    /* Nav makes it so that it targets the a  in the nav/ */
+    nav a {
+      color: var(--secondary-color);
+      margin-left: 15px;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+    }
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    header h3 {
+      margin: 0;
+    }
+        .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+        .card {
+      background: var(--bg);
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid var(--border-color);
+    }

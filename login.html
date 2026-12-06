@@ -1,0 +1,129 @@
+<html>
+    
+    <head>
+        
+        <style>
+       :root {
+--primary-color: #fffb00;
+--secondary-color: #1d4ed8;
+--text-color: #0b1433;
+--border-color: #06eaff;
+ --bg: hsl(203, 100%, 74%);
+ --text: #000000;
+}
+
+button {
+background-color: var(--primary-color);
+color: var(--text-color);
+}
+div,h1 {
+                width: 300px;
+                text-align: center;
+                background-color:var(--secondary-color);
+                border: 2px solid var(--border-color);
+                padding: 20px;
+                border-radius: 10px;
+                margin: 0 auto;
+            }
+          body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    } 
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #5e23ff;
+      border-bottom: 2px dashed var(--border);
+    }
+    /* Nav makes it so that it targets the a  in the nav/ */
+    nav a {
+      color: var(--secondary-color);
+      margin-left: 15px;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+    }
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    header h3 {
+      margin: 0;
+    }
+        .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+        .card {
+      background: var(--bg);
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid var(--border-color);
+    }
+
+        </style>
+        
+        
+    </head>
+<body>
+    
+    <h1>Login Page</h1>
+    <div class="Login">
+        
+    <label for="Username">Username:</label><br>
+    <input type="Username" id="Username" name="Username"><br>
+    <label for="Password">Password:</label><br>
+    <input type="Password" id="Password" name="Password"><br>
+    <!-- /<button onclick="alert('Button was clicked')"> Sign Up</button> -->
+    <!-- /<button onclick="window. location.href='home_pagetwo.html'">Login</button><br> -->
+    <a href="signup.html">Don't have an account?click here</a>
+    <button onclick ="userPass()">Submit</button>
+    <script>
+        function showName(){
+            let username=document.getElementById("Username").value
+        if (username=="Dhruv"){
+            alert("Welcome back "+ username)
+        }
+        else{
+            alert("Username is not recognized")
+        }
+
+        }
+        function checkPassword(){
+            let password=document.getElementById("Password").value
+        if (password=="1234"){
+            alert("password is correct")
+        }
+        else{
+            alert("Password is Not recognized")
+        }    
+        }
+        function userPass(){
+             let username=document.getElementById("Username").value
+            let password=document.getElementById("Password").value
+            let localusername=localStorage.getItem("username")
+            let localpassword=localStorage.getItem("password")
+            if (password==localpassword && username==localusername){
+            alert("Both are correct ")
+            window. location.href='pizza.html' 
+        }
+        else{
+            alert("One or Both Are Not recognized")
+        }    
+        }
+    </script>
+</div>
+
+<div>
+    
+</div>
+
+</body>
+</html>

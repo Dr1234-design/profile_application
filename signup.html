@@ -1,0 +1,258 @@
+
+<html>
+    
+    <head>
+        
+        <style>
+        
+     :root {
+--primary: #fffb00;
+--secondary-color: #1d4ed8;
+--text-color: #0b1433;
+--border: #0617ff;
+ --bg: hsl(203, 100%, 74%);
+ --text: #000000;
+}
+
+
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Top Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #020617;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    header h3 {
+      margin: 0;
+    }
+
+    nav a {
+      color: var(--bg);
+      margin-left: 15px;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+    }
+
+    /* Layout */
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+
+    .card {
+      background: var(--bg);
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+    }
+
+    /* Card Header */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .subtitle {
+      color: var(--text-color);
+      font-size: 14px;
+    }
+
+    /* Avatar */
+    .avatar {
+      width: 55px;
+      height: 55px;
+      background: var(--bg);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    /* Form */
+    h2 {
+      margin-top: 25px;
+      font-size: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    input,
+    textarea {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .row {
+      display: flex;
+      gap: 15px;
+    }
+
+    .row .field {
+      flex: 1;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 25px 0;
+    }
+
+    /* Buttons */
+    .buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .cancel {
+      background: transparent;
+      color: var(--text-color);
+    }
+
+    .save {
+      background: var(--bg);
+      color: white;
+    }
+
+    /* Mobile */
+    @media (max-width: 700px) {
+      .row {
+        flex-direction: column;
+      }
+    }
+
+        </style>
+        
+        
+    </head>
+<body>
+    <h1>Sign Up Page</h1>
+    <div class="signup">
+     <label for="name">Name </label>  <br>
+     <input type="Username" id="name" name="Name "> <br>
+    <label for="Username">Username:</label><br>
+    <input type="Username" id="Username" name="Username"><br>
+    <label for="Password">Password:</label><br>
+    <input type="Password" id="Password" name="Password"><br>
+    <label for="Confirm Password">Confrim Password:</label><br>
+    <input type="Password" id="Confirm" name="Confirm Password"><br>
+    <!-- /<button onclick="alert('Button was clicked')"> Sign Up</button> -->
+    <!-- /<button onclick="window. location.href='home_page.html'"> Sign Up</button> -->
+     <button onclick ="userPass1()">Signup</button>
+    <a href="login.html">Alredy signed up?</a>
+    <script>
+        function showName(){
+            let username=document.getElementById("Username").value
+        if (username=="Dhruv"){
+            alert("Welcome back "+ username)
+        }
+        else{
+            alert("Username is not recognized")
+        }
+
+        }
+        function checkPassword(){
+            let password=document.getElementById("Password").value
+        if (password=="1234"){
+            alert("password is correct")
+        }
+        else{
+            alert("Password is Not recognized")
+        }    
+        }
+        function confirmPassword(){
+            let confirm=document.getElementsById("Confirm").value
+            if (confirm== "1234"){
+                alert("Passwords are the same")
+                
+            }
+            else{
+                alert ("Passwords are not the same")
+            }
+        }
+        
+        
+        
+        function userPass1(){
+            let username=document.getElementById("Username").value
+            let password=document.getElementById("Password").value
+            let confirm=document.getElementById("Confirm").value
+            let name=document.getElementById("name").value
+            if (username===""||password===""||confirm===""){
+                alert ("One or more fields are empty")
+            }
+            else if (password===confirm){
+                localStorage.setItem("username",username)
+                localStorage.setItem("password",password)
+                localStorage.setItem("name",name)
+                alert ("Both are correct")
+                window. location.href='pizza.html'
+            }
+            
+                
+            }
+        
+            //     /if (password=="1234" && username=="Dhruv" && confirm=="1234"){
+        //     alert("Both are correct ")
+        //     window. location.href='home_page.html'
+        // }
+        // else{
+        //     alert("One or Both Are Not recognized")
+        // }    
+        //}
+        
+    </script>
+</div>
+
+
+</body>
+</html>
