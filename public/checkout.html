@@ -1,0 +1,110 @@
+<html>
+
+    <head>
+        <style>
+            :root {
+--primary-color: #fffb00;
+--secondary-color: #1d4ed8;
+--text-color: #0b1433;
+--border-color: #06eaff;
+ --bg: hsl(203, 100%, 74%);
+ --text: #000000;
+}
+
+button {
+background-color: var(--primary-color);
+color: var(--text-color);
+}
+div,h1 {
+                width: 300px;
+                text-align: center;
+                background-color:var(--secondary-color);
+                border: 2px solid var(--border-color);
+                padding: 20px;
+                border-radius: 10px;
+                margin: 0 auto;
+            }
+          body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    } 
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #5e23ff;
+      border-bottom: 2px dashed var(--border);
+    }
+    /* Nav makes it so that it targets the a  in the nav/ */
+    nav a {
+      color: var(--secondary-color);
+      margin-left: 15px;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+    }
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    header h3 {
+      margin: 0;
+    }
+        .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+        .card {
+      background: var(--bg);
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid var(--border-color);
+    }
+
+        </style>
+    </head>
+
+<body>
+<button id ="button1"> sign out</button>
+    <form id="checkout-form">
+        <p>Your Order Details:</p>
+        <p id="ptag"></p>
+        <p id="ptag1"></p>
+        <p id="ptag2"></p>
+        <button id="button" type="button">Submit</button>
+        <p id="ptag3"></p>
+    </form>
+
+    <script>
+        
+        let checkoutprice = localStorage.getItem("total")
+        let size = localStorage.getItem("size")
+        let toppings = localStorage.getItem("toppings")
+
+        let ptag = document.getElementById("ptag")
+        let ptag1 = document.getElementById("ptag1")
+        let ptag2 = document.getElementById("ptag2")
+        let ptag3 = document.getElementById("ptag3")
+        let button = document.getElementById("button")
+        let button1 = document.getElementById("button1")
+        ptag.innerHTML = "Size: " + size
+        ptag1.innerHTML = "Toppings: " + toppings
+        ptag2.innerHTML = "Total Price: $" + checkoutprice
+
+         button1.addEventListener("click", () => { 
+            window.location.href = 'login.html'
+         })
+         button.addEventListener("click", () =>{
+           let randomnumber= Math.floor(Math.random() * 900) + 100;
+            
+            ptag3.innerHTML = "Your order number is" + " "+ randomnumber 
+            })
+    </script>
+</body>
+</html>
