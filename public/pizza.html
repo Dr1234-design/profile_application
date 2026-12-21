@@ -1,0 +1,145 @@
+<html>
+
+    <head>
+        <style>
+            :root {
+--primary-color: #fffb00;
+--secondary-color: #1d4ed8;
+--text-color: #0b1433;
+--border-color: #06eaff;
+ --bg: hsl(203, 100%, 74%);
+ --text: #000000;
+}
+
+button {
+background-color: var(--primary-color);
+color: var(--text-color);
+}
+div,h1 {
+                width: 300px;
+                text-align: center;
+                background-color:var(--secondary-color);
+                border: 2px solid var(--border-color);
+                padding: 20px;
+                border-radius: 10px;
+                margin: 0 auto;
+            }
+          body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      text-align: center;
+    } 
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #5e23ff;
+      border-bottom: 2px dashed var(--border);
+    }
+    /* Nav makes it so that it targets the a  in the nav/ */
+    nav a {
+      color: var(--secondary-color);
+      margin-left: 15px;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+    }
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    header h3 {
+      margin: 0;
+    }
+        .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+        .card {
+      background: var(--bg);
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid var(--border-color);
+    }
+
+        </style>
+    </head>
+
+<body>
+<header>
+    <h3>Pizza.co </h3>
+    <nav>
+      <a href="profile.html">Profile</a>
+      <a href="pizza.html" class="active">Home</a>
+      <a href="login.html">Logout</a>
+    </nav>
+  </header>
+    <form id="order-form">
+        <p>Choose a size...</p>
+        <input type="radio" id="small" name="size" value="Small" data-price="10.00">
+        <label for="small">Small</label><br>
+        <input type="radio" id="medium" name="size" value="Medium" data-price="12.00" checked>
+        <label for="medium">Medium</label><br>
+        <input type="radio" id="large" name="size" value="Large" data-price="14.00">
+        <label for="large">Large</label><br>
+
+        <p>Choose toppings...</p>
+        <input type="checkbox" id="mushroom" value="Mushroom" data-price="3.50" checked>
+        <label for="mushroom">Mushroom</label><br>
+        <input type="checkbox" id="olive" value="Olive" data-price="3.50" checked>
+        <label for="olive">Olive</label><br>
+        <input type="checkbox" id="pepper" value="Bell Pepper" data-price="3.50" checked>
+        <label for="pepper">Bell Pepper</label><br><br>
+
+        <button id="button" type="button">Submit</button>
+        
+    </form>
+
+    <script>
+        let button = document.getElementById("button")
+        button.addEventListener("click", () => {
+
+       
+            const selectedSize = document.querySelector('input[name="size"]:checked');
+            const sizePrice = parseFloat(selectedSize.getAttribute("data-price"));
+            let total = sizePrice
+
+            const mushroom = document.getElementById("mushroom")
+            const olive = document.getElementById("olive")
+            const pepper = document.getElementById("pepper")
+            let toppings = []
+
+            if (mushroom.checked) {
+                toppings.push(mushroom.value)
+                total = total + parseFloat(mushroom.getAttribute("data-price"))
+            }
+            if (olive.checked) {
+                toppings.push(olive.value)
+                total = total + parseFloat(olive.getAttribute("data-price"))
+            }
+            if (pepper.checked) {
+                toppings.push(pepper.value)
+                total = total + parseFloat(pepper.getAttribute("data-price"))
+            }
+
+            let toppingText = toppings.join(", ")
+            if (toppings.length == 0) {
+                toppingText = "None"
+            }
+
+            
+            localStorage.setItem("total", total.toFixed(2))
+            localStorage.setItem("size", selectedSize.value)
+            localStorage.setItem("toppings", toppingText)
+
+            window.location.href = 'checkout1.html'
+        })
+    </script>
+</body>
+</html>
