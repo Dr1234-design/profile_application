@@ -207,15 +207,28 @@
       <form>
 
         <h2>Basic Information</h2>
+        <button type="button" class="save" id="loadProfile">Load Profile</button>
 
         <div class="row">
           <div class="field">
-            <label>Full Name</label>
+            <label for="name">First Name</label>
             <input type="text" id="name">
           </div>
 
           <div class="field">
-            <label>Email</label>
+            <label for="lastname">Last Name</label>
+            <input type="text" id="lastname">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username">
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
             <input type="email" id="email">
           </div>
         </div>
@@ -261,24 +274,38 @@
   </main>
 <!-- hello -->
   <script>
-    let fullName = document.getElementById("name")
+    let profileLoaded = "no"
+    let loadProfile = document.getElementById("loadProfile")
+    let lastName = document.getElementById("lastname")
+    let username = document.getElementById("username")
+    let firstName = document.getElementById("name")
     let email = document.getElementById("email")
     let bio = document.getElementById("bio")
     let currentPassword = document.getElementById("currentPassword")
     let newPassword = document.getElementById("newPassword")
     let confirmPassword = document.getElementById("confirmPassword")
     let save = document.getElementById("save")
-    let entirename = fullname + lastname
 
-    fullName.value = localStorage.getItem("name")
-    lastname.value = localStorage.getItem("lastname")
-    email.value = localStorage.getItem("email")
-    bio.value = localStorage.getItem("bio")
+    loadProfile.addEventListener("click", () => {
+      profileLoaded = "yes"
+      firstName.value = localStorage.getItem("name")
+      lastName.value = localStorage.getItem("lastname")
+      if (lastName.value === "[object HTMLInputElement]") {
+        lastName.value = ""
+      }
+      username.value = localStorage.getItem("username")
+      email.value = localStorage.getItem("email")
+      bio.value = localStorage.getItem("bio")
+    })
 
     save.addEventListener("click", () => {
       let canSave = "no"
 
-      if (currentPassword.value === "" && newPassword.value === "" && confirmPassword.value === "") {
+      if (profileLoaded === "no") {
+        alert("Click Load Profile before editing your information")
+      } else if (username.value === "") {
+        alert("Enter a username")
+      } else if (currentPassword.value === "" && newPassword.value === "" && confirmPassword.value === "") {
         canSave = "yes"
       } else if (currentPassword.value === localStorage.getItem("password")) {
         if (newPassword.value === "") {
@@ -297,7 +324,9 @@
       }
 
       if (canSave === "yes") {
-        localStorage.setItem("name", fullName.value)
+        localStorage.setItem("name", firstName.value)
+        localStorage.setItem("lastname", lastName.value)
+        localStorage.setItem("username", username.value)
         localStorage.setItem("email", email.value)
         localStorage.setItem("bio", bio.value)
         alert("Profile saved")
