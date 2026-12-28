@@ -181,6 +181,8 @@
      <input type="Username" id="name" name="Name "> <br>
      <label for="lastname">Last Name</label><br>
      <input type="Username" id ="lastname" name="lastName"><br>
+     <label for="email">Email</label><br>
+     <input type="email" id ="email" name="email"><br>
     <label for="Username">Username:</label><br>
     <input type="Username" id="Username" name="Username"><br>
     <label for="Password">Password:</label><br>
@@ -230,6 +232,7 @@
             let confirm=document.getElementById("Confirm").value
             let name=document.getElementById("name").value
             let lastname=document.getElementById("lastname").value
+            let email=document.getElementById("email").value
             if (username===""||password===""||confirm===""){
                 alert ("One or more fields are empty")
             }
@@ -238,7 +241,7 @@
                 localStorage.setItem("password",password)
                 localStorage.setItem("name",name)
                 localStorage.setItem("lastname",lastname)
-                localStorage.setItem("email","")
+                localStorage.setItem("email",email)
                 localStorage.setItem("bio","")
                 alert ("Both are correct")
                 window. location.href='pizza.html'
