@@ -197,7 +197,7 @@
       <div class="card-header">
         <div>
           <h1>Edit Profile</h1>
-          <p class="subtitle">Update your information (UI only)</p>
+          <p class="subtitle">Update your information</p>
         </div>
 
         <!-- STUDENT TASK: Change initials -->
@@ -211,18 +211,18 @@
         <div class="row">
           <div class="field">
             <label>Full Name</label>
-            <input type="text" value="Faruk Hasan">
+            <input type="text" id="name">
           </div>
 
           <div class="field">
             <label>Email</label>
-            <input type="email" value="[email address not shown]">
+            <input type="email" id="email">
           </div>
         </div>
 
         <div class="field">
           <label>Bio</label>
-          <textarea rows="4">I love learning coding and building cool projects.</textarea>
+          <textarea id="bio" rows="4"></textarea>
         </div>
 
         <!-- STUDENT TASK:
@@ -235,23 +235,23 @@
         <div class="row">
           <div class="field">
             <label>Current Password</label>
-            <input type="password">
+            <input type="password" id="currentPassword">
           </div>
 
           <div class="field">
             <label>New Password</label>
-            <input type="password">
+            <input type="password" id="newPassword">
           </div>
         </div>
 
         <div class="field">
           <label>Confirm New Password</label>
-          <input type="password">
+          <input type="password" id="confirmPassword">
         </div>
 
         <div class="buttons">
           <button type="button" class="cancel">Cancel</button>
-          <button type="button" class="save">Save Changes</button>
+          <button type="button" class="save" id="save">Save Changes</button>
         </div>
 
       </form>
@@ -260,5 +260,47 @@
     </div>
   </main>
 <!-- hello -->
+  <script>
+    let fullName = document.getElementById("name")
+    let email = document.getElementById("email")
+    let bio = document.getElementById("bio")
+    let currentPassword = document.getElementById("currentPassword")
+    let newPassword = document.getElementById("newPassword")
+    let confirmPassword = document.getElementById("confirmPassword")
+    let save = document.getElementById("save")
+
+    fullName.value = localStorage.getItem("name")
+    email.value = localStorage.getItem("email")
+    bio.value = localStorage.getItem("bio")
+
+    save.addEventListener("click", () => {
+      let canSave = "no"
+
+      if (currentPassword.value === "" && newPassword.value === "" && confirmPassword.value === "") {
+        canSave = "yes"
+      } else if (currentPassword.value === localStorage.getItem("password")) {
+        if (newPassword.value === "") {
+          alert("Enter a new password")
+        } else if (newPassword.value === confirmPassword.value) {
+          localStorage.setItem("password", newPassword.value)
+          canSave = "yes"
+          currentPassword.value = ""
+          newPassword.value = ""
+          confirmPassword.value = ""
+        } else {
+          alert("New passwords do not match")
+        }
+      } else {
+        alert("Current password is incorrect")
+      }
+
+      if (canSave === "yes") {
+        localStorage.setItem("name", fullName.value)
+        localStorage.setItem("email", email.value)
+        localStorage.setItem("bio", bio.value)
+        alert("Profile saved")
+      }
+    })
+  </script>
 </body>
 </html>
