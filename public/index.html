@@ -268,8 +268,10 @@
     let newPassword = document.getElementById("newPassword")
     let confirmPassword = document.getElementById("confirmPassword")
     let save = document.getElementById("save")
+    let entirename = fullname + lastname
 
     fullName.value = localStorage.getItem("name")
+    lastname.value = localStorage.getItem("lastname")
     email.value = localStorage.getItem("email")
     bio.value = localStorage.getItem("bio")
 
